@@ -5,14 +5,18 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "Solana sends money anywhere in about a second for less than a penny — faster than swiping your card, cheaper than mailing a letter.";
+  "Solana moves your money anywhere on Earth in about a second for less than a penny — faster than your card, cheaper than a stamp, and open around the clock.";
 
 // Enforce the competition gate ourselves: 1–200 chars, one line, not blank.
+// Also keep the pitch about the network itself: no coin, price or profit talk.
+const BANNED = /\b(sol|token|coin|price|profit|invest|moon|buy|sell|pump)\b/i;
 if (
   LINE.length < 1 ||
   LINE.length > 200 ||
   LINE.includes("\n") ||
-  LINE.trim().length === 0
+  LINE.trim().length === 0 ||
+  BANNED.test(LINE) ||
+  !/[.!?]$/.test(LINE)
 ) {
   throw new Error(`one-liner must be 1–200 chars on a single line; got ${LINE.length}`);
 }
